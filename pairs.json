@@ -1,0 +1,16 @@
+{
+  "rewrite_since": "2026-12-17T18:45:00-06:00",
+  "identities": {
+    "org":    { "name": "euisungkang",   "email": "euisungkang@gmail.com" },
+    "mirror": { "name": "easton-alcamo", "email": "easton@alcamomarketing.com" }
+  },
+  "pairs": [
+    { "org": "Alcamo-Marketing/qad-roi",               "mirror": "easton-alcamo/qad-roi" },
+    { "org": "Alcamo-Marketing/qad-roi",               "mirror": "easton-alcamo/qad-roi-external" },
+    { "org": "Alcamo-Marketing/alcamo-audits",         "mirror": "easton-alcamo/salesforce-audit" },
+    { "org": "Alcamo-Marketing/dbtal-dashboard",       "mirror": "easton-alcamo/dbtal-dashboard" },
+    { "org": "Alcamo-Marketing/liveops-roi",           "mirror": "easton-alcamo/liveops-roi" },
+    { "org": "Alcamo-Marketing/VitalEdgeCalculator",   "mirror": "easton-alcamo/vitaledge-roi" },
+    { "org": "Alcamo-Marketing/GTMForecastCalculator", "mirror": "easton-alcamo/gtm-forecast-calculator" }
+  ]
+}
