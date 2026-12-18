@@ -2,10 +2,11 @@ name: repo-sync
 
 on:
   schedule:
-    # 10:00 AM Central year-round. Cron is UTC-only, so both candidates are
-    # scheduled and the "Check time" step keeps only the one that is 10 AM in Chicago:
-    - cron: "0 16 * * *"   # 10 AM CST (Nov-Mar, UTC-6)
-    - cron: "0 15 * * *"   # 10 AM CDT (Mar-Nov, UTC-5)
+    # 9:50 AM Central year-round (off the top of the hour, when GitHub drops the
+    # most scheduled runs). Cron is UTC-only, so both candidates are scheduled and
+    # the "Check time" step keeps only the one that is 9:50 AM in Chicago:
+    - cron: "50 15 * * *"   # 9:50 AM CST (Nov-Mar, UTC-6)
+    - cron: "50 14 * * *"   # 9:50 AM CDT (Mar-Nov, UTC-5)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -25,14 +26,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Check time (keep only the 10 AM Central schedule)
+      - name: Check time (keep only the 9:50 AM Central schedule)
         id: tz
         if: github.event_name == 'schedule'
         run: |
           offset=$(TZ=America/Chicago date +%z)            # -0600 (CST) or -0500 (CDT)
-          want="0 16 * * *"; [ "$offset" = "-0500" ] && want="0 15 * * *"
+          want="50 15 * * *"; [ "$offset" = "-0500" ] && want="50 14 * * *"
           if [ "${{ github.event.schedule }}" != "$want" ]; then
-            echo "Fired by '${{ github.event.schedule }}', but 10 AM Central today is '$want' (offset $offset). Skipping."
+            echo "Fired by '${{ github.event.schedule }}', but 9:50 AM Central today is '$want' (offset $offset). Skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 

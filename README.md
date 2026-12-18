@@ -4,7 +4,7 @@ Daily two-way sync between `Alcamo-Marketing` org repos and their `easton-alcamo
 
 ## What it does
 
-Every day at 10:00 AM Central / 11:00 AM Eastern, all year (and on demand), for every pair in `pairs.json` and every branch:
+Every day at 9:50 AM Central / 10:50 AM Eastern, all year (and on demand), for every pair in `pairs.json` and every branch:
 
 | Situation | Action |
 |---|---|
